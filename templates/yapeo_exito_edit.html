@@ -181,7 +181,9 @@
                     }
 
                     // Transaccion
-                    if (pagoInfo.celular_masked) {
+                    if (pagoInfo.destino !== 'Yape' && pagoInfo.destino !== 'Plin') {
+                        document.getElementById('row-celular').style.display = 'none';
+                    } else if (pagoInfo.celular_masked) {
                         document.getElementById('pago-celular').textContent = pagoInfo.celular_masked;
                     } else {
                         document.getElementById('row-celular').style.display = 'none';
