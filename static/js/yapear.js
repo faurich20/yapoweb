@@ -91,6 +91,7 @@ function seleccionarNuevoNumero() {
 const modalGuardar = document.getElementById('modal-guardar');
 const inputModalNombre = document.getElementById('modal-nombre');
 const inputModalCelular = document.getElementById('modal-celular');
+const inputModalDestino = document.getElementById('modal-destino');
 
 function abrirModalGuardar(event) {
     event.stopPropagation();
@@ -104,6 +105,10 @@ function abrirModalGuardar(event) {
     inputModalCelular.value = number;
     inputModalCelular.readOnly = true;
     inputModalNombre.value = '';
+    
+    if (inputModalDestino) {
+        inputModalDestino.value = 'Yape';
+    }
 
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
@@ -121,6 +126,7 @@ function abrirModalEditar(event, element) {
     const id = element.dataset.id;
     const nombre = element.dataset.nombre;
     const celular = element.dataset.celular;
+    const destino = element.dataset.destino;
 
     // Modo EDITAR
     isEditMode = true;
@@ -130,6 +136,10 @@ function abrirModalEditar(event, element) {
     inputModalNombre.value = nombre;
     inputModalCelular.value = celular;
     inputModalCelular.readOnly = false; // Editable
+    
+    if (inputModalDestino) {
+        inputModalDestino.value = destino || 'Yape';
+    }
 
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
@@ -147,6 +157,7 @@ function cerrarModalGuardar() {
 function guardarContacto() {
     const nombres = inputModalNombre.value.trim();
     const celular = inputModalCelular.value.trim();
+    const destino = inputModalDestino ? inputModalDestino.value : 'Yape';
 
     if (!nombres) {
         mostrarError("Por favor ingresa un nombre");
@@ -154,7 +165,7 @@ function guardarContacto() {
     }
 
     const url = isEditMode ? '/api/contactos/editar' : '/api/contactos/agregar';
-    const body = { nombres: nombres, num_celular: celular };
+    const body = { nombres: nombres, num_celular: celular, destino: destino };
 
     if (isEditMode) {
         body.id = editingContactId;

@@ -269,8 +269,8 @@ def realizar_pago():
         conexion = db.obtener_conexion(con_dict=True)
         with conexion.cursor() as cursor:
             cursor.execute("""
-                INSERT INTO pagos (contacto_id, monto, fecha, hora, cod_seguridad, destino, num_operacion, mensaje) 
-                VALUES (%s, %s, %s, %s, %s, 'Yape', %s, %s)
+                INSERT INTO pagos (contacto_id, monto, fecha, hora, cod_seguridad, num_operacion, mensaje) 
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """, (contacto_id, monto, fecha_str, hora_str, cod_seguridad, num_operacion, mensaje))
             conexion.commit()
         conexion.close()
@@ -287,7 +287,7 @@ def api_obtener_pago(num_operacion):
         conexion = db.obtener_conexion(con_dict=True)
         with conexion.cursor() as cursor:
             cursor.execute("""
-                SELECT p.*, c.nombres, c.num_celular 
+                SELECT p.*, c.nombres, c.num_celular, c.destino AS contacto_destino
                 FROM pagos p 
                 JOIN contacto c ON p.contacto_id = c.id 
                 WHERE p.num_operacion = %s
@@ -366,7 +366,7 @@ def api_obtener_pago(num_operacion):
                 'mensaje': pago['mensaje'],
                 'cod_seguridad': list(cod_seguridad), # Lista para facil acceso por indice
                 'celular_masked': cel_masked,
-                'destino': pago['destino'],
+                'destino': pago['contacto_destino'],
                 'num_operacion': pago['num_operacion']
             }
         })
@@ -554,6 +554,7 @@ def agregar_contacto():
     data = request.get_json()
     nombres = data.get('nombres')
     celular = data.get('num_celular')
+    destino = data.get('destino', 'Yape')
     
     if not nombres:
         return jsonify({'success': False, 'message': 'Faltan datos'}), 400
@@ -567,7 +568,7 @@ def agregar_contacto():
                 if cursor.fetchone():
                     return jsonify({'success': False, 'message': 'El número ya está registrado'}), 400
             
-            cursor.execute("INSERT INTO contacto (nombres, num_celular) VALUES (%s, %s)", (nombres, celular))
+            cursor.execute("INSERT INTO contacto (nombres, num_celular, destino) VALUES (%s, %s, %s)", (nombres, celular, destino))
             conexion.commit()
             new_id = cursor.lastrowid
         conexion.close()
@@ -582,6 +583,7 @@ def editar_contacto():
     c_id = data.get('id')
     nombres = data.get('nombres')
     celular = data.get('num_celular')
+    destino = data.get('destino', 'Yape')
     
     if not c_id or not nombres:
         return jsonify({'success': False, 'message': 'Faltan datos'}), 400
@@ -595,7 +597,7 @@ def editar_contacto():
                 if cursor.fetchone():
                     return jsonify({'success': False, 'message': 'El número ya está registrado'}), 400
 
-            cursor.execute("UPDATE contacto SET nombres = %s, num_celular = %s WHERE id = %s", (nombres, celular, c_id))
+            cursor.execute("UPDATE contacto SET nombres = %s, num_celular = %s, destino = %s WHERE id = %s", (nombres, celular, destino, c_id))
             conexion.commit()
         conexion.close()
         return jsonify({'success': True})
@@ -614,7 +616,7 @@ def api_movements():
         with conexion.cursor() as cursor:
             # Join with contato to get names
             cursor.execute("""
-                SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, p.destino, p.mensaje
+                SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, c.destino AS contacto_destino, p.mensaje
                 FROM pagos p
                 JOIN contacto c ON p.contacto_id = c.id
                 ORDER BY p.fecha DESC, p.hora DESC
@@ -692,7 +694,8 @@ def api_movements():
                 'date': full_date_str,
                 'amount': float(p['monto']),
                 'currency': 'S/',
-                'is_negative': is_negative 
+                'is_negative': is_negative,
+                'destino': p['contacto_destino']
             })
 
         return jsonify({'success': True, 'movements': movements})
@@ -712,7 +715,7 @@ def api_movements_history():
             if days_filter is not None:
                 if days_filter == 0:
                     cursor.execute("""
-                        SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, p.destino, p.mensaje
+                        SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, c.destino AS contacto_destino, p.mensaje
                         FROM pagos p
                         JOIN contacto c ON p.contacto_id = c.id
                         WHERE p.fecha = CURRENT_DATE()
@@ -720,7 +723,7 @@ def api_movements_history():
                     """)
                 else:
                     cursor.execute("""
-                        SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, p.destino, p.mensaje
+                        SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, c.destino AS contacto_destino, p.mensaje
                         FROM pagos p
                         JOIN contacto c ON p.contacto_id = c.id
                         WHERE p.fecha >= DATE_SUB(CURRENT_DATE(), INTERVAL %s DAY)
@@ -729,7 +732,7 @@ def api_movements_history():
             else:
                 # Default behavior: last 2 months
                 cursor.execute("""
-                    SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, p.destino, p.mensaje
+                    SELECT p.num_operacion, p.monto, p.fecha, p.hora, c.nombres, c.destino AS contacto_destino, p.mensaje
                     FROM pagos p
                     JOIN contacto c ON p.contacto_id = c.id
                     WHERE p.fecha >= DATE_SUB(CURRENT_DATE(), INTERVAL 2 MONTH)

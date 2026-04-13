@@ -20,6 +20,7 @@ CREATE TABLE contacto (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombres VARCHAR(100) NOT NULL,
     num_celular CHAR(9) NULL, -- CHAR es mejor para teléfonos (longitud fija)
+    destino ENUM('Yape', 'Plin', 'Bim', 'Niubiz', 'DALE', 'Izipay', 'Culqui', 'PayU') NOT NULL DEFAULT 'Yape',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -29,7 +30,6 @@ CREATE TABLE scan_contacto (
     qr_payload VARCHAR(512) NOT NULL, -- Aquí va el string largo que obtienes del escáner
     es_valido BOOLEAN DEFAULT TRUE,   -- Para marcar si el QR funcionó o dio error
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Fecha y hora exacta del escaneo
-    
     -- Relación: Este escaneo pertenece a un contacto específico
     FOREIGN KEY (contacto_id) REFERENCES contacto(id)
         ON DELETE CASCADE
@@ -45,7 +45,6 @@ CREATE TABLE pagos (
     hora TIME NOT NULL,
     cod_seguridad CHAR(3) NOT NULL,
     -- Aquí están todas las opciones nuevas y el valor por defecto
-    destino ENUM('Yape', 'Plin', 'Niubiz', 'DALE', 'Izipay', 'Culqui', 'PayU') NOT NULL DEFAULT 'Yape',
     num_operacion CHAR(8) NOT NULL UNIQUE,
     mensaje VARCHAR(255) NULL, -- Atributo mensaje opcional
     -- Relación con la tabla contacto (Llave foránea)

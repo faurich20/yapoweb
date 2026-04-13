@@ -76,7 +76,7 @@
 
                 <div class="data-row">
                     <span>Destino</span>
-                    <span class="bold" id="pago-destino">Yape</span>
+                    <span class="bold" id="contacto-destino">Yape</span>
                 </div>
                 <div class="data-row">
                     <span>Nro. de operación</span>
@@ -134,41 +134,41 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    const p = data.pago;
+                    const pagoInfo = data.pago;
                     // Lógica para formateo de monto: enteros sin decimales, decimales con 2 dígitos
-                    const val = parseFloat(p.monto_fmt);
+                    const val = parseFloat(pagoInfo.monto_fmt);
                     // Si es entero (ej: 50.00 -> 50) quitamos decimales
                     // Si tiene decimales (ej: 2.50) mantenemos el formato del servidor
                     if (Number.isInteger(val)) {
                         document.getElementById('pago-monto').textContent = Math.round(val).toString();
                     } else {
-                        document.getElementById('pago-monto').textContent = p.monto_fmt;
+                        document.getElementById('pago-monto').textContent = pagoInfo.monto_fmt;
                     }
-                    document.getElementById('pago-nombres').textContent = p.nombres;
-                    document.getElementById('pago-fecha').textContent = p.fecha_fmt;
-                    document.getElementById('pago-hora').textContent = p.hora_fmt;
+                    document.getElementById('pago-nombres').textContent = pagoInfo.nombres;
+                    document.getElementById('pago-fecha').textContent = pagoInfo.fecha_fmt;
+                    document.getElementById('pago-hora').textContent = pagoInfo.hora_fmt;
 
-                    if (p.mensaje) {
+                    if (pagoInfo.mensaje) {
                         document.getElementById('msg-container').style.display = 'flex';
-                        document.getElementById('pago-mensaje').textContent = p.mensaje;
+                        document.getElementById('pago-mensaje').textContent = pagoInfo.mensaje;
                     }
 
                     // Seguridad
-                    if (p.cod_seguridad && p.cod_seguridad.length >= 3) {
-                        document.getElementById('sec-1').textContent = p.cod_seguridad[0];
-                        document.getElementById('sec-2').textContent = p.cod_seguridad[1];
-                        document.getElementById('sec-3').textContent = p.cod_seguridad[2];
+                    if (pagoInfo.cod_seguridad && pagoInfo.cod_seguridad.length >= 3) {
+                        document.getElementById('sec-1').textContent = pagoInfo.cod_seguridad[0];
+                        document.getElementById('sec-2').textContent = pagoInfo.cod_seguridad[1];
+                        document.getElementById('sec-3').textContent = pagoInfo.cod_seguridad[2];
                     }
 
                     // Transaccion
-                    if (p.celular_masked) {
-                        document.getElementById('pago-celular').textContent = p.celular_masked;
+                    if (pagoInfo.celular_masked) {
+                        document.getElementById('pago-celular').textContent = pagoInfo.celular_masked;
                     } else {
                         document.getElementById('row-celular').style.display = 'none';
                     }
 
-                    document.getElementById('pago-destino').textContent = p.destino;
-                    document.getElementById('pago-operacion').textContent = p.num_operacion;
+                    document.getElementById('contacto-destino').textContent = pagoInfo.destino;
+                    document.getElementById('pago-operacion').textContent = pagoInfo.num_operacion;
                 } else {
                     alert('No se pudo cargar la información del pago.');
                 }

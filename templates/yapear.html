@@ -80,6 +80,19 @@
 
                 <label>Celular</label>
                 <input type="text" id="modal-celular" readonly>
+                
+                <label>Destino</label>
+                <select id="modal-destino" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; margin-bottom: 5px;">
+                    <option value="Yape">Yape</option>
+                    <option value="Plin">Plin</option>
+                    <option value="Bim">Bim</option>
+                    <option value="Niubiz">Niubiz</option>
+                    <option value="DALE">DALE</option>
+                    <option value="Izipay">Izipay</option>
+                    <option value="Culqui">Culqui</option>
+                    <option value="PayU">PayU</option>
+                </select>
+
                 <p id="modal-error-msg" style="display: none; color: #d93025; font-size: 13px; margin-top: 5px;"></p>
             </div>
             <div class="modal-actions">
@@ -156,7 +169,7 @@
                                 <div class="contact-phone">${celFmt}</div>
                             </div>
                             <div class="edit-action" onclick="abrirModalEditar(event, this)" 
-                                 data-id="${c.id}" data-nombre="${c.nombres}" data-celular="${c.num_celular}">
+                                 data-id="${c.id}" data-nombre="${c.nombres}" data-celular="${c.num_celular}" data-destino="${c.destino || 'Yape'}">
                                 <i class="fa-solid fa-pen" style="color: #ccc; padding: 10px;"></i>
                             </div>
                         `;
