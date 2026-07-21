@@ -14,14 +14,12 @@
 <body>
     <!-- Envolver todo para capturar la pantalla completa (Header + Tarjeta + Banner) -->
     <div id="capture-area"
-        style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; background: linear-gradient(to bottom, #4b1972 0%, #742284 100%); padding-bottom: 20px;">
+        style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; background: #660185; padding-bottom: 20px;">
 
         <!-- Header App -->
         <div class="app-header">
-            <img src="/static/yape_logo_b.png" alt="Yape" class="yape-logo-header">
-            <!-- El boton cerrar puede ocultarse en la captura si se desea, pero suele salir. 
-                 Si queremos ocultarlo, le ponemos una clase para ocultar en JS -->
-            <a href="/yapear" class="close-btn ignore-capture"><i class="fa-solid fa-xmark"></i></a>
+            <img src="/static/logo_head.png" alt="Yape" class="yape-logo-header">
+            <a href="/yapear" class="close-btn ignore-capture" aria-label="Cerrar"></a>
         </div>
 
         <!-- Tarjeta -->
@@ -126,7 +124,7 @@
     <!-- Script Captura y Datos -->
     <script>
         // Obtener num_operacion de la URL /yapear/exito/<num>
-        const pathParts = window.location.pathname.split('/');
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
         const numOperacion = pathParts[pathParts.length - 1];
 
         // Fetch data

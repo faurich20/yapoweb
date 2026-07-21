@@ -1,6 +1,6 @@
 :root {
-    --yape-purple: #742284;
-    --yape-purple-dark: #4b1972;
+    --yape-purple: #660185;
+    --yape-purple-dark: #660185;
     --text-dark: #2d2f34;
     --text-gray: #757575;
     --bg-light: #f3f4f8;
@@ -15,46 +15,44 @@
 }
 
 body {
-    background: linear-gradient(to bottom, var(--yape-purple-dark) 0%, var(--yape-purple) 100%);
-    background-attachment: fixed;
+    background: #660185;
     font-family: 'Roboto', sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
     padding-bottom: 40px;
-    margin-top: 60px;
+    margin: 0;
 }
 
 /* Header App */
 .app-header {
     width: 100%;
     max-width: 400px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 15px 20px 5px 20px;
+    position: relative;
+    padding: 0;
     margin-bottom: 5px;
 }
 
 .yape-logo-header {
-    height: 56px;
+    width: 100%;
+    height: auto;
+    display: block;
     object-fit: contain;
 }
 
 .close-btn {
-    width: 36px;
-    height: 36px;
-    background: rgba(255, 255, 255, 0.2);
+    position: absolute;
+    top: 12.5%;
+    right: 4%;
+    width: 10.5%;
+    height: 22.5%;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
+    background: transparent;
     cursor: pointer;
     text-decoration: none;
-    font-size: 18px;
-    transition: background 0.2s;
+    z-index: 10;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* Tarjeta Principal */

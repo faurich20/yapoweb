@@ -372,15 +372,40 @@ def api_obtener_pago(num_operacion):
         })
     return jsonify({'success': False, 'message': 'No encontrado'}), 404
 
+@app.route('/yapear/exito')
+@app.route('/yapear/exito/')
 @app.route('/yapear/exito/<num_operacion>')
 @jwt_required()
-def yapeo_exito(num_operacion):
-    # Ya no pasamos datos, el frontend los pedirá por API
+def yapeo_exito(num_operacion=None):
+    if not num_operacion:
+        try:
+            conexion = db.obtener_conexion(con_dict=True)
+            with conexion.cursor() as cursor:
+                cursor.execute("SELECT num_operacion FROM pagos ORDER BY fecha DESC, hora DESC LIMIT 1")
+                latest = cursor.fetchone()
+            conexion.close()
+            if latest:
+                return redirect(f"/yapear/exito/{latest['num_operacion']}")
+        except Exception as e:
+            print(f"Error cargando ultimo pago: {e}")
     return render_template('yapeo_exito.html')
 
+@app.route('/yapear/exito_edit')
+@app.route('/yapear/exito_edit/')
 @app.route('/yapear/exito_edit/<num_operacion>')
 @jwt_required()
-def yapeo_exito_edit(num_operacion):
+def yapeo_exito_edit(num_operacion=None):
+    if not num_operacion:
+        try:
+            conexion = db.obtener_conexion(con_dict=True)
+            with conexion.cursor() as cursor:
+                cursor.execute("SELECT num_operacion FROM pagos ORDER BY fecha DESC, hora DESC LIMIT 1")
+                latest = cursor.fetchone()
+            conexion.close()
+            if latest:
+                return redirect(f"/yapear/exito_edit/{latest['num_operacion']}")
+        except Exception as e:
+            print(f"Error cargando ultimo pago: {e}")
     return render_template('yapeo_exito_edit.html')
 
 @app.route('/api/user')
