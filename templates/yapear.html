@@ -80,22 +80,53 @@
 
                 <label>Celular</label>
                 <input type="text" id="modal-celular" readonly>
-                
+
                 <label>Destino</label>
-                <select id="modal-destino" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; margin-bottom: 5px;">
-                    <option value="Yape">Yape</option>
-                    <option value="Plin">Plin</option>
-                    <option value="Bim">Bim</option>
-                    <option value="Niubiz">Niubiz</option>
-                    <option value="DALE">DALE</option>
-                    <option value="Izipay">Izipay</option>
-                    <option value="Culqui">Culqui</option>
-                    <option value="PayU">PayU</option>
-                </select>
+                <div style="display: flex; gap: 6px; align-items: center; margin-top: 5px; margin-bottom: 5px;">
+                    <select id="modal-destino" onchange="checkNuevoDestino(this.value)"
+                        style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+                        <option value="Yape">Yape</option>
+                        <option value="Plin">Plin</option>
+                        <option value="Bim">Bim</option>
+                        <option value="Niubiz">Niubiz</option>
+                        <option value="DALE">DALE</option>
+                        <option value="Izipay">Izipay</option>
+                        <option value="Culqui">Culqui</option>
+                        <option value="PayU">PayU</option>
+                        <option value="+nuevo">Otro</option>
+                    </select>
+                    <button type="button" id="btn-edit-destino" onclick="abrirEditarDestino()" title="Editar destino"
+                        style="padding: 9px 10px; background-color: #f5f5f5; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; color: #555; font-size: 14px;"><i
+                            class="fa-solid fa-pen"></i></button>
+                    <button type="button" id="btn-delete-destino" onclick="eliminarDestinoSeleccionado()"
+                        title="Eliminar destino"
+                        style="padding: 9px 10px; background-color: #fde8e8; border: 1px solid #f87171; border-radius: 5px; cursor: pointer; color: #d93025; font-size: 14px;"><i
+                            class="fa-solid fa-trash"></i></button>
+                </div>
+
+                <div id="nuevo-destino-container"
+                    style="display: none; margin-top: 5px; margin-bottom: 5px; gap: 8px; align-items: center;">
+                    <input type="text" id="nuevo-destino-input" placeholder="Nombre del nuevo destino"
+                        style="flex: 1; padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; outline: none;">
+                    <button type="button" class="btn-save" onclick="guardarNuevoDestino()"
+                        style="padding: 8px 12px; font-size: 13px; white-space: nowrap;">Guardar</button>
+                </div>
+
+                <div id="editar-destino-container"
+                    style="display: none; margin-top: 5px; margin-bottom: 5px; gap: 8px; align-items: center;">
+                    <input type="text" id="editar-destino-input" placeholder="Nuevo nombre del destino"
+                        style="flex: 1; padding: 8px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; outline: none;">
+                    <button type="button" class="btn-save" onclick="guardarEditarDestino()"
+                        style="padding: 8px 12px; font-size: 13px; white-space: nowrap;">Guardar</button>
+                    <button type="button" class="btn-cancel" onclick="cancelarEditarDestino()"
+                        style="padding: 8px 10px; font-size: 13px;">Cancelar</button>
+                </div>
 
                 <p id="modal-error-msg" style="display: none; color: #d93025; font-size: 13px; margin-top: 5px;"></p>
             </div>
             <div class="modal-actions">
+                <button type="button" id="btn-delete-contact" class="btn-delete" onclick="eliminarContacto()"
+                    style="display: none;">Eliminar</button>
                 <button class="btn-cancel" onclick="cerrarModalGuardar()">Cancelar</button>
                 <button class="btn-save" onclick="guardarContacto()">Guardar</button>
             </div>

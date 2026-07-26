@@ -87,11 +87,276 @@ function seleccionarNuevoNumero() {
     alert(`Funcionalidad para yapear al nuevo número ${number} en desarrollo.`);
 }
 
-// --- MODAL LOGIC ---
+// --- MODAL LOGIC & DESTINOS ---
 const modalGuardar = document.getElementById('modal-guardar');
 const inputModalNombre = document.getElementById('modal-nombre');
 const inputModalCelular = document.getElementById('modal-celular');
 const inputModalDestino = document.getElementById('modal-destino');
+
+function cargarDestinosGuardados() {
+    if (!inputModalDestino) return;
+    
+    let customDestinos = [];
+    let deletedDestinos = [];
+    try {
+        customDestinos = JSON.parse(localStorage.getItem('custom_destinos')) || [];
+        deletedDestinos = JSON.parse(localStorage.getItem('deleted_destinos')) || [];
+    } catch (e) {
+        customDestinos = [];
+        deletedDestinos = [];
+    }
+
+    // Eliminar del select cualquier destino que haya sido eliminado previamente
+    Array.from(inputModalDestino.options).forEach(opt => {
+        if (deletedDestinos.includes(opt.value)) {
+            opt.remove();
+        }
+    });
+
+    const existingValues = Array.from(inputModalDestino.options).map(opt => opt.value);
+    const optionNuevo = inputModalDestino.querySelector('option[value="+nuevo"]');
+
+    customDestinos.forEach(dest => {
+        if (dest && !existingValues.includes(dest) && !deletedDestinos.includes(dest)) {
+            const opt = document.createElement('option');
+            opt.value = dest;
+            opt.textContent = dest;
+            if (optionNuevo) {
+                inputModalDestino.insertBefore(opt, optionNuevo);
+            } else {
+                inputModalDestino.appendChild(opt);
+            }
+        }
+    });
+
+    toggleDestinoButtons(inputModalDestino.value);
+}
+
+function toggleDestinoButtons(val) {
+    const btnEdit = document.getElementById('btn-edit-destino');
+    const btnDelete = document.getElementById('btn-delete-destino');
+    if (val === '+nuevo') {
+        if (btnEdit) btnEdit.style.display = 'none';
+        if (btnDelete) btnDelete.style.display = 'none';
+    } else {
+        if (btnEdit) btnEdit.style.display = 'inline-block';
+        if (btnDelete) btnDelete.style.display = 'inline-block';
+    }
+}
+
+function checkNuevoDestino(val) {
+    const containerNuevo = document.getElementById('nuevo-destino-container');
+    const containerEdit = document.getElementById('editar-destino-container');
+    const inputNuevo = document.getElementById('nuevo-destino-input');
+    
+    toggleDestinoButtons(val);
+
+    if (val === '+nuevo') {
+        if (containerEdit) containerEdit.style.display = 'none';
+        if (containerNuevo) containerNuevo.style.display = 'flex';
+        if (inputNuevo) {
+            inputNuevo.value = '';
+            inputNuevo.focus();
+        }
+    } else {
+        if (containerNuevo) containerNuevo.style.display = 'none';
+        if (containerEdit) containerEdit.style.display = 'none';
+    }
+}
+
+function abrirEditarDestino() {
+    if (!inputModalDestino) return;
+    const currentVal = inputModalDestino.value;
+    if (!currentVal || currentVal === '+nuevo') return;
+
+    const containerNuevo = document.getElementById('nuevo-destino-container');
+    const containerEdit = document.getElementById('editar-destino-container');
+    const inputEdit = document.getElementById('editar-destino-input');
+
+    if (containerNuevo) containerNuevo.style.display = 'none';
+    if (containerEdit) containerEdit.style.display = 'flex';
+    if (inputEdit) {
+        inputEdit.value = currentVal;
+        inputEdit.focus();
+    }
+}
+
+function cancelarEditarDestino() {
+    const containerEdit = document.getElementById('editar-destino-container');
+    if (containerEdit) containerEdit.style.display = 'none';
+}
+
+function guardarEditarDestino() {
+    if (!inputModalDestino) return;
+    const oldDestino = inputModalDestino.value;
+    const inputEdit = document.getElementById('editar-destino-input');
+    const newDestino = inputEdit ? inputEdit.value.trim() : '';
+
+    if (!newDestino) {
+        mostrarError("Por favor ingresa un nombre para el destino");
+        return;
+    }
+    if (newDestino === '+nuevo') {
+        mostrarError("Nombre de destino no válido");
+        return;
+    }
+    if (newDestino === oldDestino) {
+        cancelarEditarDestino();
+        return;
+    }
+
+    // Actualizar option en el select
+    const selectedOpt = Array.from(inputModalDestino.options).find(opt => opt.value === oldDestino);
+    if (selectedOpt) {
+        selectedOpt.value = newDestino;
+        selectedOpt.textContent = newDestino;
+    }
+
+    // Actualizar localStorage
+    try {
+        let customDestinos = JSON.parse(localStorage.getItem('custom_destinos')) || [];
+        const index = customDestinos.indexOf(oldDestino);
+        if (index !== -1) {
+            customDestinos[index] = newDestino;
+        } else {
+            customDestinos.push(newDestino);
+        }
+        localStorage.setItem('custom_destinos', JSON.stringify(customDestinos));
+    } catch (e) {
+        console.error(e);
+    }
+
+    // Actualizar en backend (contactos asignados)
+    fetch('/api/destinos/editar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ old_destino: oldDestino, new_destino: newDestino })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            console.error("Error al actualizar contactos en backend:", data.message);
+        }
+    })
+    .catch(err => console.error(err));
+
+    inputModalDestino.value = newDestino;
+    cancelarEditarDestino();
+    toggleDestinoButtons(newDestino);
+}
+
+function eliminarDestinoSeleccionado() {
+    if (!inputModalDestino) return;
+    const targetDestino = inputModalDestino.value;
+    if (!targetDestino || targetDestino === '+nuevo') return;
+
+    if (!confirm(`¿Estás seguro de eliminar el destino "${targetDestino}"? Los contactos con este destino pasarán a "Yape".`)) {
+        return;
+    }
+
+    // Eliminar option del select
+    const selectedOpt = Array.from(inputModalDestino.options).find(opt => opt.value === targetDestino);
+    if (selectedOpt) {
+        selectedOpt.remove();
+    }
+
+    // Actualizar localStorage
+    try {
+        let customDestinos = JSON.parse(localStorage.getItem('custom_destinos')) || [];
+        customDestinos = customDestinos.filter(d => d !== targetDestino);
+        localStorage.setItem('custom_destinos', JSON.stringify(customDestinos));
+
+        let deletedDestinos = JSON.parse(localStorage.getItem('deleted_destinos')) || [];
+        if (!deletedDestinos.includes(targetDestino)) {
+            deletedDestinos.push(targetDestino);
+            localStorage.setItem('deleted_destinos', JSON.stringify(deletedDestinos));
+        }
+    } catch (e) {
+        console.error(e);
+    }
+
+    // Notificar al backend
+    fetch('/api/destinos/eliminar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ destino: targetDestino })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            console.error("Error al eliminar destino en backend:", data.message);
+        }
+    })
+    .catch(err => console.error(err));
+
+    inputModalDestino.value = 'Yape';
+    checkNuevoDestino('Yape');
+}
+
+function guardarNuevoDestino() {
+    const input = document.getElementById('nuevo-destino-input');
+    const container = document.getElementById('nuevo-destino-container');
+    if (!input || !inputModalDestino) return;
+
+    let nuevoNombre = input.value.trim();
+    if (!nuevoNombre) {
+        mostrarError("Por favor ingresa el nombre del nuevo destino");
+        input.focus();
+        return;
+    }
+
+    if (nuevoNombre === '+nuevo') {
+        mostrarError("Nombre de destino no válido");
+        return;
+    }
+
+    // Ocultar mensaje de error anterior
+    if (modalErrorMsg) {
+        modalErrorMsg.style.display = 'none';
+        modalErrorMsg.textContent = '';
+    }
+
+    // Verificar si ya existe en las opciones
+    let existingOpt = Array.from(inputModalDestino.options).find(
+        opt => opt.value.toLowerCase() === nuevoNombre.toLowerCase()
+    );
+
+    if (existingOpt) {
+        nuevoNombre = existingOpt.value;
+    } else {
+        const newOpt = document.createElement('option');
+        newOpt.value = nuevoNombre;
+        newOpt.textContent = nuevoNombre;
+
+        const optionNuevo = inputModalDestino.querySelector('option[value="+nuevo"]');
+        if (optionNuevo) {
+            inputModalDestino.insertBefore(newOpt, optionNuevo);
+        } else {
+            inputModalDestino.appendChild(newOpt);
+        }
+
+        // Guardar en localStorage
+        try {
+            let customDestinos = JSON.parse(localStorage.getItem('custom_destinos')) || [];
+            if (!customDestinos.includes(nuevoNombre)) {
+                customDestinos.push(nuevoNombre);
+                localStorage.setItem('custom_destinos', JSON.stringify(customDestinos));
+            }
+            // Si estuvo marcado como eliminado anteriormente, quitarlo de deleted_destinos
+            let deletedDestinos = JSON.parse(localStorage.getItem('deleted_destinos')) || [];
+            deletedDestinos = deletedDestinos.filter(d => d !== nuevoNombre);
+            localStorage.setItem('deleted_destinos', JSON.stringify(deletedDestinos));
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    // Seleccionar automáticamente el nuevo destino ingresado
+    inputModalDestino.value = nuevoNombre;
+    if (container) container.style.display = 'none';
+    input.value = '';
+    toggleDestinoButtons(nuevoNombre);
+}
 
 function abrirModalGuardar(event) {
     event.stopPropagation();
@@ -101,6 +366,8 @@ function abrirModalGuardar(event) {
     editingContactId = null;
     if (modalTitle) modalTitle.textContent = "Guardar Contacto";
 
+    cargarDestinosGuardados();
+
     const number = newNumberDisplay.textContent.replace(/\s+/g, '');
     inputModalCelular.value = number;
     inputModalCelular.readOnly = true;
@@ -109,6 +376,12 @@ function abrirModalGuardar(event) {
     if (inputModalDestino) {
         inputModalDestino.value = 'Yape';
     }
+
+    const container = document.getElementById('nuevo-destino-container');
+    if (container) container.style.display = 'none';
+
+    const btnDelete = document.getElementById('btn-delete-contact');
+    if (btnDelete) btnDelete.style.display = 'none';
 
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
@@ -133,13 +406,38 @@ function abrirModalEditar(event, element) {
     editingContactId = id;
     if (modalTitle) modalTitle.textContent = "Editar Contacto";
 
+    cargarDestinosGuardados();
+
     inputModalNombre.value = nombre;
     inputModalCelular.value = celular;
     inputModalCelular.readOnly = false; // Editable
     
     if (inputModalDestino) {
-        inputModalDestino.value = destino || 'Yape';
+        // Asegurar que si el contacto tiene un destino custom este exista en las opciones
+        if (destino) {
+            const exists = Array.from(inputModalDestino.options).some(opt => opt.value === destino);
+            if (!exists) {
+                const opt = document.createElement('option');
+                opt.value = destino;
+                opt.textContent = destino;
+                const optionNuevo = inputModalDestino.querySelector('option[value="+nuevo"]');
+                if (optionNuevo) {
+                    inputModalDestino.insertBefore(opt, optionNuevo);
+                } else {
+                    inputModalDestino.appendChild(opt);
+                }
+            }
+            inputModalDestino.value = destino;
+        } else {
+            inputModalDestino.value = 'Yape';
+        }
     }
+
+    const container = document.getElementById('nuevo-destino-container');
+    if (container) container.style.display = 'none';
+
+    const btnDelete = document.getElementById('btn-delete-contact');
+    if (btnDelete) btnDelete.style.display = 'inline-block';
 
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
@@ -150,14 +448,58 @@ function abrirModalEditar(event, element) {
     inputModalNombre.focus();
 }
 
+function eliminarContacto() {
+    if (!editingContactId) return;
+
+    if (!confirm("¿Estás seguro de que deseas eliminar este contacto y todos sus yapeos asociados?")) {
+        return;
+    }
+
+    fetch('/api/contactos/eliminar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: editingContactId })
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Contacto y yapeos eliminados correctamente.");
+                cerrarModalGuardar();
+                window.location.reload();
+            } else {
+                mostrarError(data.message || "Error al eliminar el contacto.");
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            mostrarError("Error de conexión");
+        });
+}
+
 function cerrarModalGuardar() {
+    const container = document.getElementById('nuevo-destino-container');
+    if (container) container.style.display = 'none';
+    const containerEdit = document.getElementById('editar-destino-container');
+    if (containerEdit) containerEdit.style.display = 'none';
     modalGuardar.style.display = 'none';
 }
 
 function guardarContacto() {
     const nombres = inputModalNombre.value.trim();
     const celular = inputModalCelular.value.trim();
-    const destino = inputModalDestino ? inputModalDestino.value : 'Yape';
+    let destino = inputModalDestino ? inputModalDestino.value : 'Yape';
+
+    if (destino === '+nuevo') {
+        const inputNuevo = document.getElementById('nuevo-destino-input');
+        const valNuevo = inputNuevo ? inputNuevo.value.trim() : '';
+        if (valNuevo) {
+            guardarNuevoDestino();
+            destino = inputModalDestino.value;
+        } else {
+            mostrarError("Por favor guarda el nuevo destino o selecciona uno existente");
+            return;
+        }
+    }
 
     if (!nombres) {
         mostrarError("Por favor ingresa un nombre");
@@ -200,3 +542,25 @@ function mostrarError(msg) {
         alert(msg);
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    cargarDestinosGuardados();
+    const nuevoDestinoInput = document.getElementById('nuevo-destino-input');
+    if (nuevoDestinoInput) {
+        nuevoDestinoInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                guardarNuevoDestino();
+            }
+        });
+    }
+    const editarDestinoInput = document.getElementById('editar-destino-input');
+    if (editarDestinoInput) {
+        editarDestinoInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                guardarEditarDestino();
+            }
+        });
+    }
+});

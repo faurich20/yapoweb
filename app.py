@@ -629,6 +629,72 @@ def editar_contacto():
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
+@app.route('/api/contactos/eliminar', methods=['POST'])
+@jwt_required()
+def eliminar_contacto():
+    data = request.get_json()
+    c_id = data.get('id')
+    
+    if not c_id:
+        return jsonify({'success': False, 'message': 'ID de contacto requerido'}), 400
+
+    try:
+        conexion = db.obtener_conexion(con_dict=True)
+        with conexion.cursor() as cursor:
+            # Eliminar pagos asociados (yapeos)
+            cursor.execute("DELETE FROM pagos WHERE contacto_id = %s", (c_id,))
+            # Eliminar escaneos de QR asociados
+            cursor.execute("DELETE FROM scan_contacto WHERE contacto_id = %s", (c_id,))
+            # Eliminar el contacto
+            cursor.execute("DELETE FROM contacto WHERE id = %s", (c_id,))
+            conexion.commit()
+        conexion.close()
+        return jsonify({'success': True})
+    except Exception as e:
+        print(f"Error al eliminar contacto: {e}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/destinos/editar', methods=['POST'])
+@jwt_required()
+def editar_destino():
+    data = request.get_json()
+    old_destino = data.get('old_destino')
+    new_destino = data.get('new_destino')
+    
+    if not old_destino or not new_destino:
+        return jsonify({'success': False, 'message': 'Datos incompletos'}), 400
+
+    try:
+        conexion = db.obtener_conexion(con_dict=True)
+        with conexion.cursor() as cursor:
+            cursor.execute("UPDATE contacto SET destino = %s WHERE destino = %s", (new_destino, old_destino))
+            conexion.commit()
+        conexion.close()
+        return jsonify({'success': True})
+    except Exception as e:
+        print(f"Error editando destino: {e}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route('/api/destinos/eliminar', methods=['POST'])
+@jwt_required()
+def eliminar_destino():
+    data = request.get_json()
+    destino = data.get('destino')
+    
+    if not destino:
+        return jsonify({'success': False, 'message': 'Destino requerido'}), 400
+
+    try:
+        conexion = db.obtener_conexion(con_dict=True)
+        with conexion.cursor() as cursor:
+            cursor.execute("UPDATE contacto SET destino = 'Yape' WHERE destino = %s", (destino,))
+            conexion.commit()
+        conexion.close()
+        return jsonify({'success': True})
+    except Exception as e:
+        print(f"Error eliminando destino: {e}")
+        return jsonify({'success': False, 'message': str(e)}), 500
+
 @app.route('/api/movements')
 @jwt_required()
 def api_movements():

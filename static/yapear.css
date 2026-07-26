@@ -323,3 +323,15 @@ body {
     cursor: pointer;
     font-size: 14px;
 }
+
+.btn-delete {
+    background-color: #d93025;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: auto;
+}
