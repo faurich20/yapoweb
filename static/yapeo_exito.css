@@ -49,8 +49,8 @@ body {
     position: absolute;
     top: 55px;
     left: 30px;
-    width: 75px;
-    height: 75px;
+    width: 70px;
+    height: 70px;
     z-index: 5;
     pointer-events: none;
 }
@@ -94,6 +94,7 @@ body {
     justify-content: center;
     -webkit-tap-highlight-color: transparent;
 }
+
 .close-btn svg {
     width: 60%;
     height: 60%;
