@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#F5F5F5" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#FFCB49"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 16 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#DC1D34"
+        android:fillType="evenOdd"
+        android:pathData="M 0 28 H 84 V 44 H 0 V 28 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#4985D4"
+        android:fillType="evenOdd"
+        android:pathData="M 0 44 H 84 V 60 H 0 V 44 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#4BA343"
+        android:fillType="evenOdd"
+        android:pathData="M 0 60 L 40 30 L 0 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Oval-12"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M16,18 C17.0362344,18 18.0417918,18.1313441 19.0009322,18.3782924 C13.8243537,19.7101374 10,24.4084559 10,30 C10,35.5915441 13.8243537,40.2898626 19.0000718,41.621966 C18.0417918,41.8686559 17.0362344,42 16,42 C9.372583,42 4,36.627417 4,30 C4,23.372583 9.372583,18 16,18 Z M22,36 C23.1045695,36 24,36.8954305 24,38 C24,39.1045695 23.1045695,40 22,40 C20.8954305,40 20,39.1045695 20,38 C20,36.8954305 20.8954305,36 22,36 Z M22,28 C23.1045695,28 24,28.8954305 24,30 C24,31.1045695 23.1045695,32 22,32 C20.8954305,32 20,31.1045695 20,30 C20,28.8954305 20.8954305,28 22,28 Z M22,20 C23.1045695,20 24,20.8954305 24,22 C24,23.1045695 23.1045695,24 22,24 C20.8954305,24 20,23.1045695 20,22 C20,20.8954305 20.8954305,20 22,20 Z"
+        android:strokeWidth="1" />
+</vector>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <group
+        android:name="Flags"
+        android:translateX="-498.000000"
+        android:translateY="-1669.000000">
+        <group
+            android:name="LR"
+            android:translateX="498.000000"
+            android:translateY="1669.000000">
+            <path
+                android:fillType="evenOdd"
+                android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+                android:strokeWidth="1.5"
+                android:strokeColor="#F5F5F5" />
+            <path
+                android:name="Rectangle-537"
+                android:fillColor="#E1244A"
+                android:fillType="evenOdd"
+                android:pathData="M84,48 L84,56 L0,56 L0,48 L84,48 Z M84,32 L84,40 L40,40 L40,32 L84,32 Z M84,16 L84,24 L40,24 L40,16 L84,16 Z M84,0 L84,8 L40,8 L40,0 L84,0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-1568"
+                android:fillColor="#0C3F8E"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 40 V 40 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Star-8"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 20 24.6800002 L 12.946577 29.7082039 L 15.5490553 21.4461996 L 8.5873218 16.2917961 L 17.2491649 16.2138003 L 20 8 L 22.7508351 16.2138003 L 31.4126782 16.2917961 L 24.4509447 21.4461996 L 27.053423 29.7082039 Z"
+                android:strokeWidth="1" />
+        </group>
+    </group>
+</vector>

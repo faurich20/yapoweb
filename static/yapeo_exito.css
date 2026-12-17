@@ -38,22 +38,66 @@ body {
 .yape-logo-header {
     width: 100%;
     height: auto;
+    /* Conserva el alto original del logo (1080x490) aunque la imagen nueva sea 1128x490 */
+    aspect-ratio: 1080 / 490;
     display: block;
     object-fit: contain;
 }
 
+/* Animación Lottie superpuesta en la esquina superior izquierda del header */
+.lottie-header-overlay {
+    position: absolute;
+    top: 55px;
+    left: 30px;
+    width: 75px;
+    height: 75px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.lottie-header-overlay svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Confetti a pantalla completa: se ve encima pero NO bloquea clics */
+.confetti-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti-overlay svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
 .close-btn {
     position: absolute;
-    top: 12.5%;
-    right: 4%;
-    width: 10.5%;
-    height: 22.5%;
+    top: 6.5%;
+    right: 1.5%;
+    width: 13%;
+    height: 26%;
     border-radius: 50%;
-    background: transparent;
+    /* Circulo del color mostrado en la captura (#8C3D99) */
+    background: #8C3D99;
     cursor: pointer;
     text-decoration: none;
     z-index: 10;
+    /* Centra el SVG sin cambiar tamano ni posicion del boton */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     -webkit-tap-highlight-color: transparent;
+}
+.close-btn svg {
+    width: 60%;
+    height: 60%;
+    pointer-events: none;
 }
 
 /* Tarjeta Principal */

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#08C47A"
+        android:fillType="evenOdd"
+        android:pathData="M 40 0 H 84 V 60 H 40 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#0C87E1"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 28 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2-Copy"
+        android:fillColor="#FECB2F"
+        android:fillType="evenOdd"
+        android:pathData="M 24 0 H 60 V 60 H 24 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-1194"
+        android:fillColor="#08C47A"
+        android:fillType="evenOdd"
+        android:pathData="M42,28 L48,40 L42,52 L36,40 L42,28 Z M50,12 L56,24 L50,36 L44,24 L50,12 Z M34,12 L40,24 L34,36 L28,24 L34,12 Z"
+        android:strokeWidth="1" />
+</vector>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#4189DD"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#4189DD"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-2"
+        android:fillColor="#D21034"
+        android:fillType="evenOdd"
+        android:pathData="M21.7764448,8.22883702 L19.9629517,14 L21.7764448,19.771163 L16.0052818,17.9576699 L10.2341189,19.771163 L12.0476119,14 L10.2341189,8.22883702 L16.0052818,10.0423301 L21.7764448,8.22883702 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:name="Rectangle-1223"
+        android:fillColor="#F9D616"
+        android:fillType="evenOdd"
+        android:pathData="M 0 44 H 84 V 48 H 0 V 44 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-1223"
+        android:fillColor="#F9D616"
+        android:fillType="evenOdd"
+        android:pathData="M 0 36 H 84 V 40 H 0 V 36 Z"
+        android:strokeWidth="1" />
+</vector>

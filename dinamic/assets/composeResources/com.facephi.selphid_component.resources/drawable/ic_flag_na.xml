@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#0C4799"
+        android:fillType="evenOdd"
+        android:pathData="M 0 40 L 84 0 L 0 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-31"
+        android:fillColor="#FFD243"
+        android:fillType="evenOdd"
+        android:pathData="M 14 18 L 10.9385325 21.3910363 L 11.1715729 16.8284271 L 6.60896374 17.0614675 L 10 14 L 6.60896374 10.9385325 L 11.1715729 11.1715729 L 10.9385325 6.60896374 L 14 10 L 17.0614675 6.60896374 L 16.8284271 11.1715729 L 21.3910363 10.9385325 L 18 14 L 21.3910363 17.0614675 L 16.8284271 16.8284271 L 17.0614675 21.3910363 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#1BAC55"
+        android:fillType="evenOdd"
+        android:pathData="M 0 60 L 84 60 L 84 20 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 9.24715521 68.0000915 L 90.5121582 17.2200818 L 74.7528448 -8.00009153 L -6.51215816 42.7799182 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#E52347"
+        android:fillType="evenOdd"
+        android:pathData="M -1.88759693 69.2157983 L 96.4859822 7.74516364 L 85.8875969 -9.21579829 L -12.4859822 52.2548364 Z"
+        android:strokeWidth="1" />
+</vector>

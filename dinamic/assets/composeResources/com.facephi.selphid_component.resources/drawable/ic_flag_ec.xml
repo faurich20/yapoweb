@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="24dp"
+    android:viewportWidth="34"
+    android:viewportHeight="24">
+  <group>
+    <clip-path
+        android:pathData="M0,0h34v24h-34z"/>
+    <group>
+      <clip-path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"/>
+      <path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"
+          android:fillColor="#ffffff"/>
+      <path
+          android:pathData="M34,11.2H0V17.6H34V11.2Z"
+          android:fillColor="#0748AE"/>
+      <path
+          android:pathData="M34,17.6H0V24H34V17.6Z"
+          android:fillColor="#DE2035"/>
+      <path
+          android:pathData="M34,0H0V11.2H34V0Z"
+          android:fillColor="#FFD935"/>
+      <path
+          android:pathData="M18.943,9.6C19.729,10.184 20.238,11.113 20.238,12.16C20.238,13.927 18.788,15.36 17,15.36C15.212,15.36 13.762,13.927 13.762,12.16C13.762,11.113 14.27,10.184 15.057,9.6L16.19,12.96H17.809L18.943,9.6Z"
+          android:fillColor="#FFD935"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M17,8.8L17.809,12.8H16.19L17,8.8Z"
+          android:fillColor="#5FC0DC"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M15.253,6.021C15.398,5.973 15.559,6.01 15.667,6.117L17,7.434L18.333,6.117C18.441,6.01 18.601,5.973 18.747,6.021L21.176,6.821C21.388,6.89 21.502,7.117 21.431,7.326C21.361,7.536 21.132,7.649 20.92,7.579L18.728,6.858L17.286,8.283C17.128,8.439 16.872,8.439 16.714,8.283L15.271,6.858L13.08,7.579C12.868,7.649 12.639,7.536 12.568,7.326C12.498,7.117 12.612,6.89 12.824,6.821L15.253,6.021Z"
+          android:strokeAlpha="0.66"
+          android:fillColor="#3F2821"
+          android:fillType="evenOdd"
+          android:fillAlpha="0.66"/>
+    </group>
+  </group>
+</vector>

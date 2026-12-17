@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify, redirect
+from flask import Flask, render_template, request, jsonify, redirect, send_from_directory
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, set_access_cookies, unset_jwt_cookies
 import db
 import random
@@ -21,6 +21,23 @@ app.config['JWT_COOKIE_CSRF_PROTECT'] = False
 app.config['JWT_ACCESS_TOKEN_EXPIRES'] = 3600 
 
 jwt = JWTManager(app)
+
+# Imágenes del header de la pantalla de éxito (una se elige al azar en cada carga)
+IMAGENES_HEADER_EXITO = [
+    'jose_quinones.webp',
+    'abraham_valdelomar.webp',
+    'alfonso_ugarte.webp',
+    'andres_avelino_caceres.webp',
+    'francisco_bolognesi.webp',
+    'jose_olaya.webp',
+    'maria_parado_de_bellido.webp',
+    'miguel_grau.webp',
+    'pedro_paulet.webp',
+    'santa_rosa_de_lima.webp',
+]
+
+def imagen_header_exito():
+    return random.choice(IMAGENES_HEADER_EXITO)
 
 class User:
     def __init__(self, id, username, email):
@@ -388,7 +405,7 @@ def yapeo_exito(num_operacion=None):
                 return redirect(f"/yapear/exito/{latest['num_operacion']}")
         except Exception as e:
             print(f"Error cargando ultimo pago: {e}")
-    return render_template('yapeo_exito.html')
+    return render_template('yapeo_exito.html', header_image=imagen_header_exito())
 
 @app.route('/yapear/exito_edit')
 @app.route('/yapear/exito_edit/')
@@ -406,7 +423,7 @@ def yapeo_exito_edit(num_operacion=None):
                 return redirect(f"/yapear/exito_edit/{latest['num_operacion']}")
         except Exception as e:
             print(f"Error cargando ultimo pago: {e}")
-    return render_template('yapeo_exito_edit.html')
+    return render_template('yapeo_exito_edit.html', header_image=imagen_header_exito())
 
 @app.route('/api/user')
 @jwt_required()
@@ -501,6 +518,10 @@ def qr_scanner():
 @app.route('/login')
 def login():
     return render_template('login.html')
+
+@app.route('/dinamic/<path:filename>')
+def serve_dinamic(filename):
+    return send_from_directory(os.path.join(app.root_path, 'dinamic'), filename)
 
 @app.route('/login2')
 def login2():

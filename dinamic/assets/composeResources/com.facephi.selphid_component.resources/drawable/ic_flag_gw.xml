@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <group
+        android:name="Flags"
+        android:translateX="-498.000000"
+        android:translateY="-949.000000">
+        <group
+            android:name="GW"
+            android:translateX="498.000000"
+            android:translateY="949.000000">
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#1AB558"
+                android:fillType="evenOdd"
+                android:pathData="M 0 28 H 84 V 60 H 0 V 28 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#FFD952"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 84 V 28 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#E72B42"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 32 V 60 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Star-53"
+                android:fillColor="#262626"
+                android:fillType="evenOdd"
+                android:pathData="M 16 33.8350813 L 10.1221475 38.0901699 L 12.3526209 31.1851053 L 6.48943484 26.9098301 L 13.7457957 26.897354 L 16 20 L 18.2542043 26.897354 L 25.5105652 26.9098301 L 19.6473791 31.1851053 L 21.8778525 38.0901699 Z"
+                android:strokeWidth="1" />
+        </group>
+    </group>
+</vector>

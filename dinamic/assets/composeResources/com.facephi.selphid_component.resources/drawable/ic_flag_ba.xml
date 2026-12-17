@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="24dp"
+    android:viewportWidth="34"
+    android:viewportHeight="24">
+  <group>
+    <clip-path
+        android:pathData="M0,0h34v24h-34z"/>
+    <group>
+      <clip-path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"/>
+      <path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"
+          android:fillColor="#ffffff"/>
+      <path
+          android:pathData="M34,0H0V24H34V0Z"
+          android:fillColor="#0B36B2"/>
+      <path
+          android:pathData="M27.524,24V0H10.524L27.524,24Z"
+          android:fillColor="#000000"/>
+      <path
+          android:pathData="M27.524,24V0H10.524L27.524,24Z"
+          android:fillColor="#FFD045"/>
+      <path
+          android:pathData="M21.048,22.4L19.903,22.731L20.238,21.6L19.903,20.469L21.048,20.8L22.192,20.469L21.857,21.6L22.192,22.731L21.048,22.4Z"
+          android:fillColor="#ffffff"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M17.809,17.6L16.665,17.931L17,16.8L16.665,15.669L17.809,16L18.954,15.669L18.619,16.8L18.954,17.931L17.809,17.6Z"
+          android:fillColor="#ffffff"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M14.572,12.8L13.427,13.131L13.762,12L13.427,10.869L14.572,11.2L15.716,10.869L15.381,12L15.716,13.131L14.572,12.8Z"
+          android:fillColor="#ffffff"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M11.333,8L10.189,8.331L10.524,7.2L10.189,6.069L11.333,6.4L12.478,6.069L12.143,7.2L12.478,8.331L11.333,8Z"
+          android:fillColor="#ffffff"
+          android:fillType="evenOdd"/>
+      <path
+          android:pathData="M8.095,3.2L6.95,3.531L7.286,2.4L6.95,1.269L8.095,1.6L9.24,1.269L8.905,2.4L9.24,3.531L8.095,3.2Z"
+          android:fillColor="#ffffff"
+          android:fillType="evenOdd"/>
+    </group>
+  </group>
+</vector>

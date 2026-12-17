@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="24dp"
+    android:viewportWidth="34"
+    android:viewportHeight="24">
+  <group>
+    <clip-path
+        android:pathData="M0,0h34v24h-34z"/>
+    <group>
+      <clip-path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"/>
+      <path
+          android:pathData="M31.571,0H2.429C1.087,0 0,1.075 0,2.4V21.6C0,22.926 1.087,24 2.429,24H31.571C32.913,24 34,22.926 34,21.6V2.4C34,1.075 32.913,0 31.571,0Z"
+          android:fillColor="#ffffff"/>
+      <path
+          android:pathData="M34,0H0V4.8H34V0Z"
+          android:fillColor="#486BCA"/>
+      <path
+          android:pathData="M34,19.2H0V24H34V19.2Z"
+          android:fillColor="#486BCA"/>
+      <path
+          android:pathData="M34,4.8H0V19.2H34V4.8Z"
+          android:fillColor="#FFDF20"/>
+      <path
+          android:pathData="M34,6.4H0V17.6H34V6.4Z"
+          android:fillColor="#CF1615"/>
+      <group>
+        <clip-path
+            android:pathData="M17,16C21.024,16 24.286,14.209 24.286,12C24.286,9.791 21.024,8 17,8C12.976,8 9.714,9.791 9.714,12C9.714,14.209 12.976,16 17,16Z"/>
+        <path
+            android:pathData="M17,16C21.024,16 24.286,14.209 24.286,12C24.286,9.791 21.024,8 17,8C12.976,8 9.714,9.791 9.714,12C9.714,14.209 12.976,16 17,16Z"
+            android:fillColor="#ffffff"/>
+        <path
+            android:pathData="M17.81,8H9.714V16H16.191L17.81,8Z"
+            android:fillColor="#262626"
+            android:fillType="evenOdd"/>
+        <path
+            android:pathData="M18.619,12.8C19.066,12.8 19.429,12.442 19.429,12C19.429,11.558 19.066,11.2 18.619,11.2C18.172,11.2 17.81,11.558 17.81,12C17.81,12.442 18.172,12.8 18.619,12.8Z"
+            android:fillColor="#1A1A1A"/>
+        <path
+            android:pathData="M15.381,12.8C15.828,12.8 16.19,12.442 16.19,12C16.19,11.558 15.828,11.2 15.381,11.2C14.934,11.2 14.571,11.558 14.571,12C14.571,12.442 14.934,12.8 15.381,12.8Z"
+            android:fillColor="#F6F6F6"/>
+      </group>
+    </group>
+  </group>
+</vector>

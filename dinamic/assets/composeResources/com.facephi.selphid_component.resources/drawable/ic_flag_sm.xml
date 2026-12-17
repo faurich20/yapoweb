@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#F5F5F5" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#7CCCF5"
+        android:fillType="evenOdd"
+        android:pathData="M 0 28 H 84 V 60 H 0 V 28 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Oval-5"
+        android:fillType="evenOdd"
+        android:pathData="M34,28 C34,30.9573452 35.6046852,33.5398961 37.9908361,34.9244333 M46.3045481,34.7443899 C48.526803,33.323103 50,30.8335933 50,28"
+        android:strokeWidth="4"
+        android:strokeColor="#445F42"
+        android:strokeLineCap="round" />
+    <path
+        android:name="Oval-5"
+        android:fillColor="#D89F3D"
+        android:fillType="evenOdd"
+        android:pathData="M 42 20 C 44.2091389993 20 46 22.686291501 46 26 C 46 29.313708499 44.2091389993 32 42 32 C 39.7908610007 32 38 29.313708499 38 26 C 38 22.686291501 39.7908610007 20 42 20 Z"
+        android:strokeWidth="1" />
+</vector>

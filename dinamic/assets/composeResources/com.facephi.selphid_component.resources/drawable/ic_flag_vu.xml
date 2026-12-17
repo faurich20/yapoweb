@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M 0 36 H 84 V 60 H 0 V 36 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#009543"
+        android:fillType="evenOdd"
+        android:pathData="M 0 36 H 84 V 60 H 0 V 36 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-3"
+        android:fillColor="#009543"
+        android:fillType="evenOdd"
+        android:pathData="M 0 36 H 84 V 60 H 0 V 36 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-5"
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 24 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-5"
+        android:fillColor="#D21034"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 24 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="path-5"
+        android:fillColor="#D21034"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 24 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#262626"
+        android:fillType="evenOdd"
+        android:pathData="M 0 24 H 84 V 36 H 0 V 24 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-83"
+        android:fillColor="#262626"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 L 40 30 L 0 60 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-83"
+        android:fillType="evenOdd"
+        android:pathData="M-2,7.91151148 L28.584061,30 L-2,52.0884885 L-2,7.91151148 Z"
+        android:strokeWidth="4"
+        android:strokeColor="#FDCE12" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#FDCE12"
+        android:fillType="evenOdd"
+        android:pathData="M 28 28 H 84 V 32 H 28 V 28 Z"
+        android:strokeWidth="1" />
+</vector>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <group
+        android:name="Flags"
+        android:translateX="-930.000000"
+        android:translateY="-661.000000">
+        <group
+            android:name="ET"
+            android:translateX="930.000000"
+            android:translateY="661.000000">
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#20AA46"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 84 V 20 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#E92F3B"
+                android:fillType="evenOdd"
+                android:pathData="M 0 40 H 84 V 60 H 0 V 40 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#FADF50"
+                android:fillType="evenOdd"
+                android:pathData="M 0 20 H 84 V 40 H 0 V 20 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Oval-95"
+                android:fillColor="#205CCA"
+                android:fillType="evenOdd"
+                android:pathData="M 42 16 C 49.7319864976 16 56 22.2680135024 56 30 C 56 37.7319864976 49.7319864976 44 42 44 C 34.2680135024 44 28 37.7319864976 28 30 C 28 22.2680135024 34.2680135024 16 42 16 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Star-8"
+                android:fillType="evenOdd"
+                android:pathData="M42,23.1489326 L43.5705131,27.8383742 L48.5157523,27.8829037 L44.5411435,30.8256676 L46.0269564,35.54263 L42,32.6719164 L37.9730436,35.54263 L39.4588565,30.8256676 L35.4842477,27.8829037 L40.4294869,27.8383742 L42,23.1489326 Z"
+                android:strokeWidth="2"
+                android:strokeColor="#FFDB3D" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <group
+        android:name="Flags"
+        android:translateX="-786.000000"
+        android:translateY="-949.000000">
+        <group
+            android:name="GQ"
+            android:translateX="786.000000"
+            android:translateY="949.000000">
+            <path
+                android:fillType="evenOdd"
+                android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+                android:strokeWidth="1.5"
+                android:strokeColor="#F5F5F5" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#EC3938"
+                android:fillType="evenOdd"
+                android:pathData="M 0 40 H 84 V 60 H 0 V 40 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-2"
+                android:fillColor="#51B422"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 84 V 20 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-721"
+                android:fillColor="#159940"
+                android:fillType="evenOdd"
+                android:pathData="M40.2623219,35.7267456 C40.6476341,35.3253751 40.9624942,34.5621186 40.9657237,33.9970707 L40.9942678,29.0029293 C40.9974336,28.4490268 40.5573397,28 40.0010434,28 L38.9989566,28 C38.4472481,28 38.3138733,27.6861267 38.7059121,27.2940879 L41.2940879,24.7059121 C41.6839524,24.3160476 42.3138733,24.3138733 42.7059121,24.7059121 L45.2940879,27.2940879 C45.6839524,27.6839524 45.5573397,28 45.0010434,28 L43.9989566,28 C43.4472481,28 43,28.4378814 43,29.0029293 L43,33.9970707 C43,34.5509732 43.3164062,35.3164063 43.7053757,35.7053757 L43.2946243,35.2946243 C43.6841926,35.6841926 43.5566468,36 42.9906311,36 L41.0093689,36 C40.4519098,36 40.3037473,35.6835938 40.6976696,35.2732544 L40.2623219,35.7267456 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Rectangle-83"
+                android:fillColor="#258DE7"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 L 28 30 L 0 60 Z"
+                android:strokeWidth="1" />
+        </group>
+    </group>
+</vector>

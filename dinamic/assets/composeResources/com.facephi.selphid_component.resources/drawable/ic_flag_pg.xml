@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask-Copy"
+        android:fillColor="#262626"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#E8283F"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 L 84 0 L 84 60 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-2"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 20 50 L 17.1715729 50.8284271 L 18 48 L 17.1715729 45.1715729 L 20 46 L 22.8284271 45.1715729 L 22 48 L 22.8284271 50.8284271 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-2"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 20 26 L 17.1715729 26.8284271 L 18 24 L 17.1715729 21.1715729 L 20 22 L 22.8284271 21.1715729 L 22 24 L 22.8284271 26.8284271 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-2"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 10 36 L 7.17157288 36.8284271 L 8 34 L 7.17157288 31.1715729 L 10 32 L 12.8284271 31.1715729 L 12 34 L 12.8284271 36.8284271 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-2"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 28 34 L 25.1715729 34.8284271 L 26 32 L 25.1715729 29.1715729 L 28 30 L 30.8284271 29.1715729 L 30 32 L 30.8284271 34.8284271 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-419"
+        android:fillColor="#FFD84E"
+        android:fillType="evenOdd"
+        android:pathData="M56.583728,27.7967098 C56.1048685,27.5093941 55.7166762,26.8325948 55.7166762,26.2911299 L55.7166764,22.6049735 C55.7166764,22.0607804 55.3251437,21.7501356 54.7326655,21.9476283 L52.4580466,22.7058346 C51.9145924,22.886986 51.082503,22.9033273 50.4900248,22.7058346 L48.2154059,21.9476283 C47.6719517,21.7664769 47.6115664,21.3915219 48.0984468,21.0993937 L53.4354111,17.897215 C53.9142706,17.6098994 54.1719519,16.9854512 53.9744592,16.3929731 L53.2162529,14.1183542 C53.0351015,13.5749 53.2797821,13.2648542 53.8722602,13.462347 L56.1468791,14.2205532 C56.6903333,14.4017047 57.3589928,14.1683856 57.651121,13.6815052 L60.8532996,8.34454078 C61.1406153,7.86568134 61.5040416,7.86902183 61.7015343,8.46149997 L62.4597406,10.7361189 C62.640892,11.2795731 62.6572333,12.1116625 62.4597406,12.7041407 L61.7015343,14.9787595 C61.5203829,15.5222138 61.8174145,15.9627704 62.3588794,15.9627704 L66.0450359,15.9627702 C66.589229,15.9627702 67.2584875,16.3429415 67.5506157,16.8298219 L70.7527946,22.1667865 C71.0401102,22.645646 70.8090731,23.1266288 70.2898239,23.2304786 L65.1851595,24.2514115 C64.6421522,24.3600129 64.1091673,24.9120044 64.0053175,25.4312536 L62.9843849,30.5359183 C62.8757835,31.0789256 62.4075733,31.2910172 61.9206929,30.9988889 L56.583728,27.7967098 L56.583728,27.7967098 Z"
+        android:strokeWidth="1" />
+</vector>

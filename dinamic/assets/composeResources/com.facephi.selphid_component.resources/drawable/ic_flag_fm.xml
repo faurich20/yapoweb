@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <group
+        android:name="Flags"
+        android:translateX="-354.000000"
+        android:translateY="-805.000000">
+        <group
+            android:name="FM"
+            android:translateX="354.000000"
+            android:translateY="805.000000">
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Mask"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Mask-Copy"
+                android:fillColor="#95CEF5"
+                android:fillType="evenOdd"
+                android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+                android:strokeWidth="1" />
+            <path
+                android:name="Star-33"
+                android:fillColor="#FFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M42,38 L43.9279356,43.3464243 L49.6084521,43.527864 L45.1194653,47.0135757 L46.702282,52.472136 L42,49.28 L37.297718,52.472136 L38.8805347,47.0135757 L34.3915479,43.527864 L40.0720644,43.3464243 L42,38 Z M58,22 L59.9279356,27.3464243 L65.6084521,27.527864 L61.1194653,31.0135757 L62.702282,36.472136 L58,33.28 L53.297718,36.472136 L54.8805347,31.0135757 L50.3915479,27.527864 L56.0720644,27.3464243 L58,22 Z M26,22 L27.9279356,27.3464243 L33.6084521,27.527864 L29.1194653,31.0135757 L30.702282,36.472136 L26,33.28 L21.297718,36.472136 L22.8805347,31.0135757 L18.3915479,27.527864 L24.0720644,27.3464243 L26,22 Z M42,6 L43.9279356,11.3464243 L49.6084521,11.527864 L45.1194653,15.0135757 L46.702282,20.472136 L42,17.28 L37.297718,20.472136 L38.8805347,15.0135757 L34.3915479,11.527864 L40.0720644,11.3464243 L42,6 Z"
+                android:strokeWidth="1" />
+        </group>
+    </group>
+</vector>

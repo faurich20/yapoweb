@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 
 <body>
@@ -18,8 +19,11 @@
 
         <!-- Header App -->
         <div class="app-header">
-            <img src="/static/logo_head.png" alt="Yape" class="yape-logo-header">
-            <a href="/yapear" class="close-btn ignore-capture" aria-label="Cerrar"></a>
+            <img src="/dinamic/res/drawable/{{ header_image }}" alt="{{ header_image }}" class="yape-logo-header">
+            <div id="anim" class="lottie-header-overlay"></div>
+            <a href="/yapear" class="close-btn ignore-capture" aria-label="Cerrar">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,6.41L17.59,5,12,10.59,6.41,5,5,6.41,10.59,12,5,17.59,6.41,19,12,13.41,17.59,19,19,17.59,13.41,12z" fill="#FFFFFF"/></svg>
+            </a>
         </div>
 
         <!-- Tarjeta -->
@@ -198,6 +202,34 @@
                 console.error("Error al generar imagen:", err);
                 alert("No se pudo guardar la imagen: " + err.message);
                 document.body.style.cursor = 'default';
+            });
+        }
+    </script>
+
+    <!-- Logo animado superpuesto en la parte superior izquierda -->
+    <script>
+        if (typeof lottie !== 'undefined') {
+            lottie.loadAnimation({
+                container: document.getElementById('anim'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: '/dinamic/res/raw/logo.json'
+            });
+        }
+    </script>
+
+    <!-- Confetti sobre toda la pantalla (no intercepta clics) -->
+    <div id="confetti" class="confetti-overlay ignore-capture"></div>
+    <script>
+        if (typeof lottie !== 'undefined') {
+            lottie.loadAnimation({
+                container: document.getElementById('confetti'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: '/dinamic/res/raw/confetti.json',
+                rendererSettings: { preserveAspectRatio: 'none' }
             });
         }
     </script>

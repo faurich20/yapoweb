@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M 6 0 L 78 0 Q 84 0 84 6 L 84 54 Q 84 60 78 60 L 6 60 Q 0 60 0 54 L 0 6 Q 0 0 6 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask-Copy"
+        android:fillColor="#65C6EE"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 60 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Oval-9"
+        android:fillColor="#FFE044"
+        android:fillType="evenOdd"
+        android:pathData="M 38 12 C 47.941125497 12 56 20.058874503 56 30 C 56 39.941125497 47.941125497 48 38 48 C 28.058874503 48 20 39.941125497 20 30 C 20 20.058874503 28.058874503 12 38 12 Z"
+        android:strokeWidth="1" />
+</vector>

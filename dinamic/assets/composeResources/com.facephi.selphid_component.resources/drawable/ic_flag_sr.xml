@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#F5F5F5" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#43924C"
+        android:fillType="evenOdd"
+        android:pathData="M 0 0 H 84 V 12 H 0 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2"
+        android:fillColor="#43924C"
+        android:fillType="evenOdd"
+        android:pathData="M 0 48 H 84 V 60 H 0 V 48 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Rectangle-2-Copy-4"
+        android:fillColor="#CD153A"
+        android:fillType="evenOdd"
+        android:pathData="M 0 20 H 84 V 40 H 0 V 20 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Star-33"
+        android:fillColor="#F5D24B"
+        android:fillType="evenOdd"
+        android:pathData="M 42 35.1 L 36.1221475 39.0901699 L 38.1006683 32.2669697 L 32.4894348 27.9098301 L 39.5900805 27.6830304 L 42 21 L 44.4099195 27.6830304 L 51.5105652 27.9098301 L 45.8993317 32.2669697 L 47.8778525 39.0901699 Z"
+        android:strokeWidth="1" />
+</vector>

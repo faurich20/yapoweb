@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="60dp"
+    android:viewportWidth="84"
+    android:viewportHeight="60">
+
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M 6.75 0.75 L 77.25 0.75 Q 83.25 0.75 83.25 6.75 L 83.25 53.25 Q 83.25 59.25 77.25 59.25 L 6.75 59.25 Q 0.75 59.25 0.75 53.25 L 0.75 6.75 Q 0.75 0.75 6.75 0.75 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#F5F5F5" />
+    <path
+        android:name="Mask"
+        android:fillColor="#E8112D"
+        android:fillType="evenOdd"
+        android:pathData="M 32 0 H 52 V 60 H 32 V 0 Z"
+        android:strokeWidth="1" />
+    <path
+        android:name="Mask"
+        android:fillColor="#E8112D"
+        android:fillType="evenOdd"
+        android:pathData="M 0 20 H 84 V 40 H 0 V 20 Z"
+        android:strokeWidth="1" />
+    <group
+        android:translateX="20.000000"
+        android:translateY="8.000000">
+        <path
+            android:name="Rectangle-1229"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 20 0 H 24 V 44 H 20 V 0 Z"
+            android:strokeWidth="1" />
+        <path
+            android:name="Triangle-1"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 22 40 L 26 44 L 18 44 Z"
+            android:strokeWidth="1" />
+        <path
+            android:name="Rectangle-1229"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 0 20 H 44 V 24 H 0 V 20 Z"
+            android:strokeWidth="1" />
+        <path
+            android:name="Triangle-1"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 22 0 L 26 4 L 18 4 Z"
+            android:strokeWidth="1" />
+        <path
+            android:name="Triangle-1"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 2 20 L 6 24 L -2 24 Z"
+            android:strokeWidth="1" />
+        <path
+            android:name="Triangle-1"
+            android:fillColor="#F9DD16"
+            android:fillType="evenOdd"
+            android:pathData="M 42 20 L 46 24 L 38 24 Z"
+            android:strokeWidth="1" />
+    </group>
+</vector>
