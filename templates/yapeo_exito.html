@@ -223,13 +223,28 @@
     <div id="confetti" class="confetti-overlay ignore-capture"></div>
     <script>
         if (typeof lottie !== 'undefined') {
-            lottie.loadAnimation({
-                container: document.getElementById('confetti'),
+            const confettiEl = document.getElementById('confetti');
+            const confettiAnim = lottie.loadAnimation({
+                container: confettiEl,
                 renderer: 'svg',
-                loop: true,
+                loop: false,
                 autoplay: true,
                 path: '/dinamic/res/raw/confetti.json',
                 rendererSettings: { preserveAspectRatio: 'none' }
+            });
+
+            let repeticionesConfetti = 0;
+            const maxRepeticionesConfetti = 3;
+            confettiAnim.addEventListener('complete', function () {
+                repeticionesConfetti++;
+                if (repeticionesConfetti < maxRepeticionesConfetti) {
+                    confettiAnim.goToAndPlay(0, true);
+                } else {
+                    confettiEl.style.display = 'none';
+                    setTimeout(function () {
+                        confettiAnim.destroy();
+                    }, 0);
+                }
             });
         }
     </script>

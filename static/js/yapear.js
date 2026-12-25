@@ -523,7 +523,11 @@ function guardarContacto() {
             if (data.success) {
                 alert(isEditMode ? "Contacto actualizado" : "Contacto guardado");
                 cerrarModalGuardar();
-                window.location.reload();
+                if (!isEditMode) {
+                    window.location.href = data.id ? `/yapear/monto/${data.id}` : '/yapear/monto/';
+                } else {
+                    window.location.reload();
+                }
             } else {
                 mostrarError(data.message);
             }

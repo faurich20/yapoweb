@@ -350,23 +350,20 @@ def api_obtener_pago(num_operacion):
 
         # Formato de hora
         if h_time:
-             # Usamos el objeto time convertido
-             hours = h_time.hour
-             minutes = h_time.minute
-             ampm = 'p. m.' if hours >= 12 else 'a. m.' # Match image: "p. m."
-             h12 = hours if hours <= 12 else hours - 12
-             h12 = 12 if h12 == 0 else h12
-             hora_fmt = f"{h12}:{minutes:02d} {ampm}"
+            # Usamos el objeto time convertido
+            hours = h_time.hour
+            minutes = h_time.minute
         else:
             # Fallback a logica original con timedelta
             h = pago['hora']
             seconds = h.total_seconds()
             hours = int(seconds // 3600)
             minutes = int((seconds % 3600) // 60)
-            ampm = 'a. m.' if hours < 12 else 'p. m.'
-            h12 = hours if hours <= 12 else hours - 12
-            h12 = 12 if h12 == 0 else h12
-            hora_fmt = f"{h12}:{minutes:02d} {ampm}"
+
+        ampm = 'p. m.' if hours >= 12 else 'a. m.' # Match image: "p. m."
+        h12 = hours if hours <= 12 else hours - 12
+        h12 = 12 if h12 == 0 else h12
+        hora_fmt = f"{h12:02d}:{minutes:02d} {ampm}"
         
         cel = pago['num_celular']
         cel_masked = f"*** *** {str(cel)[-3:]}" if cel else None
@@ -581,9 +578,23 @@ def api_obtener_contacto(contacto_id):
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
+@app.route('/yapear/monto')
+@app.route('/yapear/monto/')
 @app.route('/yapear/monto/<int:contacto_id>')
 @jwt_required()
-def yapear_monto(contacto_id):
+def yapear_monto(contacto_id=None):
+    if not contacto_id:
+        try:
+            conexion = db.obtener_conexion(con_dict=True)
+            with conexion.cursor() as cursor:
+                cursor.execute("SELECT id FROM contacto ORDER BY id DESC LIMIT 1")
+                latest = cursor.fetchone()
+            conexion.close()
+            if latest:
+                return redirect(f"/yapear/monto/{latest['id']}")
+        except Exception as e:
+            print(f"Error cargando ultimo contacto: {e}")
+        return redirect('/yapear')
     # La validación se hará vía API en el frontend
     return render_template('yapear_monto.html')
 
