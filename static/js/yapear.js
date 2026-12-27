@@ -17,6 +17,41 @@ let editingContactId = null;
 let isEditMode = false;
 const modalTitle = document.querySelector('.modal-content h3');
 
+// --- GESTIÓN SEGURA DE QR PENDIENTE (solo válido si viene del flujo actual de /qr-scanner) ---
+const PENDING_QR_STORAGE_KEY = 'pending_qr_data';
+const ACTIVE_QR_TOKEN = new URLSearchParams(window.location.search).get('qr_token');
+
+function getPendingQRPayload() {
+    if (!ACTIVE_QR_TOKEN) return null;
+    try {
+        const raw = sessionStorage.getItem(PENDING_QR_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.token === ACTIVE_QR_TOKEN && parsed.payload) {
+            return parsed.payload;
+        }
+    } catch (e) {
+        console.error('Error leyendo QR pendiente:', e);
+    }
+    return null;
+}
+
+function clearPendingQRPayload() {
+    sessionStorage.removeItem(PENDING_QR_STORAGE_KEY);
+    localStorage.removeItem('pending_qr_payload');
+    if (window.location.search.includes('qr_token=')) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('qr_token');
+        window.history.replaceState({}, '', url.pathname + url.search);
+    }
+}
+
+// Al entrar a /yapear sin un qr_token válido (ej. flujo normal), descartar cualquier QR residual
+if (!getPendingQRPayload()) {
+    sessionStorage.removeItem(PENDING_QR_STORAGE_KEY);
+    localStorage.removeItem('pending_qr_payload');
+}
+
 function switchTab(tabName) {
     if (tabName === 'contacts') {
         tabContacts.classList.add('active');
@@ -383,6 +418,11 @@ function abrirModalGuardar(event) {
     const btnDelete = document.getElementById('btn-delete-contact');
     if (btnDelete) btnDelete.style.display = 'none';
 
+    const qrHint = document.getElementById('modal-qr-hint');
+    if (qrHint) {
+        qrHint.style.display = getPendingQRPayload() ? 'flex' : 'none';
+    }
+
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
         modalErrorMsg.textContent = '';
@@ -438,6 +478,9 @@ function abrirModalEditar(event, element) {
 
     const btnDelete = document.getElementById('btn-delete-contact');
     if (btnDelete) btnDelete.style.display = 'inline-block';
+
+    const qrHint = document.getElementById('modal-qr-hint');
+    if (qrHint) qrHint.style.display = 'none';
 
     if (modalErrorMsg) {
         modalErrorMsg.style.display = 'none';
@@ -508,9 +551,12 @@ function guardarContacto() {
 
     const url = isEditMode ? '/api/contactos/editar' : '/api/contactos/agregar';
     const body = { nombres: nombres, num_celular: celular, destino: destino };
+    const pendingQR = !isEditMode ? getPendingQRPayload() : null;
 
     if (isEditMode) {
         body.id = editingContactId;
+    } else if (pendingQR) {
+        body.qr_payload = pendingQR;
     }
 
     fetch(url, {
@@ -521,6 +567,9 @@ function guardarContacto() {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
+                if (!isEditMode && pendingQR) {
+                    clearPendingQRPayload();
+                }
                 alert(isEditMode ? "Contacto actualizado" : "Contacto guardado");
                 cerrarModalGuardar();
                 if (!isEditMode) {

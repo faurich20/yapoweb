@@ -83,14 +83,21 @@ async function validateQR(qrContent) {
         const data = await response.json();
 
         if (data.success) {
-            // Éxito: Redirigir
+            // Éxito: limpiar cualquier QR pendiente previo y redirigir
+            sessionStorage.removeItem('pending_qr_data');
+            localStorage.removeItem('pending_qr_payload');
             window.location.href = data.redirect_url;
         } else {
             // Error: Es un QR desconocido (no asignado)
-            // Guardamos el payload para asignarlo en la pantalla de contactos
-            localStorage.setItem('pending_qr_payload', qrContent);
+            // Guardamos el payload en sessionStorage ligado a un token único para esta redirección
+            const qrToken = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            sessionStorage.setItem('pending_qr_data', JSON.stringify({
+                token: qrToken,
+                payload: qrContent
+            }));
+            localStorage.removeItem('pending_qr_payload');
             console.log('QR no reconocido, redirigiendo a asignar contacto...');
-            window.location.href = '/yapear';
+            window.location.href = `/yapear?qr_token=${encodeURIComponent(qrToken)}`;
         }
 
     } catch (e) {

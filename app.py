@@ -39,6 +39,23 @@ IMAGENES_HEADER_EXITO = [
 def imagen_header_exito():
     return random.choice(IMAGENES_HEADER_EXITO)
 
+ANUNCIOS_DIR = os.path.join(app.root_path, 'static', 'anuncios')
+EXTENSIONES_ANUNCIO = ('.jpg', '.jpeg', '.png', '.webp', '.gif')
+
+def imagen_anuncio_exito():
+    try:
+        if os.path.isdir(ANUNCIOS_DIR):
+            anuncios = [
+                f for f in os.listdir(ANUNCIOS_DIR)
+                if f.lower().endswith(EXTENSIONES_ANUNCIO)
+                and os.path.isfile(os.path.join(ANUNCIOS_DIR, f))
+            ]
+            if anuncios:
+                return random.choice(anuncios)
+    except Exception as e:
+        print(f"Error listando anuncios: {e}")
+    return None
+
 class User:
     def __init__(self, id, username, email):
         self.id = id
@@ -402,7 +419,7 @@ def yapeo_exito(num_operacion=None):
                 return redirect(f"/yapear/exito/{latest['num_operacion']}")
         except Exception as e:
             print(f"Error cargando ultimo pago: {e}")
-    return render_template('yapeo_exito.html', header_image=imagen_header_exito())
+    return render_template('yapeo_exito.html', header_image=imagen_header_exito(), anuncio_image=imagen_anuncio_exito())
 
 @app.route('/yapear/exito_edit')
 @app.route('/yapear/exito_edit/')
@@ -420,7 +437,7 @@ def yapeo_exito_edit(num_operacion=None):
                 return redirect(f"/yapear/exito_edit/{latest['num_operacion']}")
         except Exception as e:
             print(f"Error cargando ultimo pago: {e}")
-    return render_template('yapeo_exito_edit.html', header_image=imagen_header_exito())
+    return render_template('yapeo_exito_edit.html', header_image=imagen_header_exito(), anuncio_image=imagen_anuncio_exito())
 
 @app.route('/api/user')
 @jwt_required()
@@ -612,6 +629,7 @@ def agregar_contacto():
     nombres = data.get('nombres')
     celular = data.get('num_celular')
     destino = data.get('destino', 'Yape')
+    qr_payload = data.get('qr_payload')
     
     if not nombres:
         return jsonify({'success': False, 'message': 'Faltan datos'}), 400
@@ -623,13 +641,19 @@ def agregar_contacto():
             if celular:
                 cursor.execute("SELECT id FROM contacto WHERE num_celular = %s", (celular,))
                 if cursor.fetchone():
+                    conexion.close()
                     return jsonify({'success': False, 'message': 'El número ya está registrado'}), 400
             
             cursor.execute("INSERT INTO contacto (nombres, num_celular, destino) VALUES (%s, %s, %s)", (nombres, celular, destino))
-            conexion.commit()
             new_id = cursor.lastrowid
+            if qr_payload:
+                cursor.execute(
+                    "INSERT INTO scan_contacto (contacto_id, qr_payload, es_valido) VALUES (%s, %s, TRUE)",
+                    (new_id, qr_payload)
+                )
+            conexion.commit()
         conexion.close()
-        return jsonify({'success': True, 'id': new_id})
+        return jsonify({'success': True, 'id': new_id, 'qr_saved': bool(qr_payload)})
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 

@@ -108,6 +108,11 @@
         </div>
 
         <!-- Banner 'Más en Yape' -->
+        {% if anuncio_image %}
+        <div class="promo-section-wrapper promo-section-image">
+            <img src="/static/anuncios/{{ anuncio_image }}" alt="Más en Yape" class="promo-banner-img" crossorigin="anonymous">
+        </div>
+        {% else %}
         <div class="promo-section-wrapper">
             <div class="promo-header">
                 <span class="promo-title">Más en Yape</span>
@@ -143,6 +148,7 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </div> <!-- Fin Capture Area -->
 
     <!-- Script Captura y Datos -->
