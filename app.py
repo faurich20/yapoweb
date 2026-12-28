@@ -6,6 +6,8 @@ import string
 from datetime import datetime
 import pytz
 import os
+import re
+import unicodedata
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -622,17 +624,48 @@ def format_celular(value):
     v = str(value)
     return f"{v[:3]} {v[3:6]} {v[6:]}"
 
+def formatear_nombre_contacto(nombre_raw):
+    """Limpia números/símbolos/espacios, quita tildes y ñ->n, y formatea como 'Nombre1 Xxx*'."""
+    if not nombre_raw:
+        return ''
+    raw = str(nombre_raw).strip()
+    if re.fullmatch(r'[A-Z][a-z]* [A-Z][a-zA-Z ]{0,2}\*', raw):
+        return raw
+    sin_acentos = ''.join(
+        ch for ch in unicodedata.normalize('NFD', raw)
+        if not unicodedata.combining(ch)
+    )
+    partes = [
+        ''.join(ch for ch in parte if ch.isascii() and ch.isalpha())
+        for parte in sin_acentos.split()
+    ]
+    partes = [p.capitalize() for p in partes if p]
+    if not partes:
+        return ''
+    nombre1 = partes[0]
+    if len(partes) == 1:
+        return nombre1
+    resto = ' '.join(partes[1:])
+    return f"{nombre1} {resto[:3]}*"
+
 @app.route('/api/contactos/agregar', methods=['POST'])
 @jwt_required()
 def agregar_contacto():
     data = request.get_json()
-    nombres = data.get('nombres')
-    celular = data.get('num_celular')
     destino = data.get('destino', 'Yape')
+    nombres_raw = data.get('nombres')
+    celular = data.get('num_celular')
     qr_payload = data.get('qr_payload')
     
-    if not nombres:
+    if not nombres_raw:
         return jsonify({'success': False, 'message': 'Faltan datos'}), 400
+
+    if destino == 'Yape':
+        nombres = formatear_nombre_contacto(nombres_raw)
+        if not nombres:
+            return jsonify({'success': False, 'message': 'Por favor ingresa un nombre válido'}), 400
+    else:
+        nombres = nombres_raw
         
     try:
         conexion = db.obtener_conexion(con_dict=True)

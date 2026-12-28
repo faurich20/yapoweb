@@ -527,8 +527,28 @@ function cerrarModalGuardar() {
     modalGuardar.style.display = 'none';
 }
 
+function formatearNombreContacto(nombreRaw) {
+    const raw = String(nombreRaw || '').trim();
+    if (/^[A-Z][a-z]* [A-Z][a-zA-Z ]{0,2}\*$/.test(raw)) {
+        return raw;
+    }
+    const partes = raw
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .split(/\s+/)
+        .map(p => p.replace(/[^a-zA-Z]/g, ''))
+        .filter(Boolean);
+    if (partes.length === 0) return '';
+    const capitalizar = (p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+    const partesCap = partes.map(capitalizar);
+    const nombre1 = partesCap[0];
+    if (partesCap.length === 1) return nombre1;
+    const resto = partesCap.slice(1).join(' ');
+    return `${nombre1} ${resto.slice(0, 3)}*`;
+}
+
 function guardarContacto() {
-    const nombres = inputModalNombre.value.trim();
+    let nombres = inputModalNombre.value.trim();
     const celular = inputModalCelular.value.trim();
     let destino = inputModalDestino ? inputModalDestino.value : 'Yape';
 
@@ -547,6 +567,14 @@ function guardarContacto() {
     if (!nombres) {
         mostrarError("Por favor ingresa un nombre");
         return;
+    }
+
+    if (!isEditMode && destino === 'Yape') {
+        nombres = formatearNombreContacto(nombres);
+        if (!nombres) {
+            mostrarError("Por favor ingresa un nombre válido");
+            return;
+        }
     }
 
     const url = isEditMode ? '/api/contactos/editar' : '/api/contactos/agregar';
