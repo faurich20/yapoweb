@@ -33,9 +33,21 @@
 </head>
 
 <body>
+    <!-- Overlay Loading Yapeando (visible hasta cargar los datos del pago) -->
+    <div id="yapeando-overlay" class="yapeando-overlay ignore-capture">
+        <div class="yapeando-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="yapeando-spinner" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" fill="none" stroke="#742284" stroke-width="4" stroke-dasharray="75 25" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="1s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+            <span class="yapeando-text">Yapeando</span>
+        </div>
+    </div>
+
     <!-- Envolver todo para capturar la pantalla completa (Header + Tarjeta + Banner) -->
     <div id="capture-area"
-        style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; background: #660185; padding-bottom: 20px;">
+        style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; background: #660185; padding-bottom: 20px; visibility: hidden;">
 
         <!-- Header App -->
         <div class="app-header">
@@ -199,11 +211,28 @@
 
                     document.getElementById('contacto-destino').textContent = pagoInfo.destino;
                     document.getElementById('pago-operacion').textContent = pagoInfo.num_operacion;
+
+                    mostrarPantallaExito();
                 } else {
+                    mostrarPantallaExito();
                     alert('No se pudo cargar la información del pago.');
                 }
             })
-            .catch(err => console.error(err));
+            .catch(err => {
+                console.error(err);
+                mostrarPantallaExito();
+            });
+
+        let exitoMostrado = false;
+        function mostrarPantallaExito() {
+            if (exitoMostrado) return;
+            exitoMostrado = true;
+            const captureArea = document.getElementById('capture-area');
+            if (captureArea) captureArea.style.visibility = 'visible';
+            const overlay = document.getElementById('yapeando-overlay');
+            if (overlay) overlay.style.display = 'none';
+            iniciarConfetti();
+        }
 
         function compartirImagen() {
             const captureArea = document.getElementById('capture-area');
@@ -263,7 +292,10 @@
     <!-- Confetti sobre toda la pantalla (no intercepta clics) -->
     <div id="confetti" class="confetti-overlay ignore-capture"></div>
     <script>
-        if (typeof lottie !== 'undefined') {
+        let confettiIniciado = false;
+        function iniciarConfetti() {
+            if (confettiIniciado || typeof lottie === 'undefined') return;
+            confettiIniciado = true;
             const confettiEl = document.getElementById('confetti');
             const confettiAnim = lottie.loadAnimation({
                 container: confettiEl,

@@ -200,6 +200,14 @@ adjustInputWidth();
 validarMonto();
 
 // --- MANEJO DE PAGO ---
+const yapeandoOverlay = document.getElementById('yapeando-overlay');
+
+function mostrarLoadingYapeando(mostrar) {
+    if (yapeandoOverlay) {
+        yapeandoOverlay.style.display = mostrar ? 'flex' : 'none';
+    }
+}
+
 btnYapear.addEventListener('click', () => {
     if (btnYapear.disabled) return;
 
@@ -210,6 +218,7 @@ btnYapear.addEventListener('click', () => {
     const textoOriginal = btnYapear.textContent;
     btnYapear.textContent = 'Procesando...';
     btnYapear.disabled = true;
+    mostrarLoadingYapeando(true);
 
     fetch('/api/yapear/realizar_pago', {
         method: 'POST',
@@ -225,6 +234,7 @@ btnYapear.addEventListener('click', () => {
             if (data.success) {
                 window.location.href = '/yapear/exito/' + data.num_operacion;
             } else {
+                mostrarLoadingYapeando(false);
                 alert('Error: ' + data.message);
                 btnYapear.textContent = textoOriginal;
                 btnYapear.disabled = false;
@@ -232,6 +242,7 @@ btnYapear.addEventListener('click', () => {
         })
         .catch(error => {
             console.error('Error:', error);
+            mostrarLoadingYapeando(false);
             alert('Error de conexión');
             btnYapear.textContent = textoOriginal;
             btnYapear.disabled = false;

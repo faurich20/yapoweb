@@ -55,6 +55,18 @@
         <button class="btn btn-filled" id="btn-yapear" disabled>Yapear</button>
     </div>
 
+    <!-- Overlay Loading Yapeando -->
+    <div id="yapeando-overlay" class="yapeando-overlay" style="display: none;">
+        <div class="yapeando-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="yapeando-spinner" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" fill="none" stroke="#742284" stroke-width="4" stroke-dasharray="75 25" stroke-linecap="round">
+                    <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="1s" repeatCount="indefinite"/>
+                </circle>
+            </svg>
+            <span class="yapeando-text">Yapeando</span>
+        </div>
+    </div>
+
     <!-- Datos de contacto para JS (Store vacío se llenará o usaremos var global) -->
     <!-- Vamos a usar JS directo para esto -->
     <div id="data-store" style="display: none;"></div>

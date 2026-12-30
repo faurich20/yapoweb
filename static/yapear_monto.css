@@ -344,3 +344,41 @@ body.keyboard-open .btn {
         padding-top: 10px;
     }
 }
+
+/* --- OVERLAY LOADING YAPEANDO --- */
+.yapeando-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.yapeando-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 26px 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.yapeando-spinner {
+    width: 56px;
+    height: 56px;
+    display: block;
+}
+
+.yapeando-text {
+    color: var(--color-purple);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
