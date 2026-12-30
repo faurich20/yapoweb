@@ -360,8 +360,10 @@ body.keyboard-open .btn {
 
 .yapeando-box {
     background-color: #ffffff;
-    border-radius: 16px;
-    padding: 26px 42px;
+    border-radius: 14px;
+    width: 80%;
+    max-width: 300px;
+    padding: 24px 32px;
     display: flex;
     flex-direction: column;
     align-items: center;
